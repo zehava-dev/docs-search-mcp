@@ -19,7 +19,7 @@ def clean_text(text: str) -> str:
 
 
 def extract_text(path: Path) -> str:
-    """Return searchable text for a file. Always includes the file name."""
+    """Return the text content of a file, or "" if it can't be read."""
     content = ""
     extractor = EXTRACTORS.get(path.suffix.lower())
     if extractor:
@@ -27,4 +27,4 @@ def extract_text(path: Path) -> str:
             content = clean_text(extractor(path))
         except Exception:
             content = ""  # damaged, locked or password-protected file
-    return f"File name: {path.stem}\n{content}".strip()
+    return content

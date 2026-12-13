@@ -3,7 +3,8 @@ from datetime import datetime
 from pathlib import Path
 
 from docs_search_mcp.file_types import get_file_type
-
+# Folders that contain thousands of technical files, not user documents
+SKIP_DIRS = {".venv", "venv", "node_modules", ".git", "__pycache__", ".idea"}
 
 @dataclass
 class FileRecord:
@@ -22,6 +23,8 @@ def scan_folder(folder: str) -> list[FileRecord]:
 
     records = []
     for p in root.rglob("*"):
+        if any(part in SKIP_DIRS for part in p.relative_to(root).parts):
+            continue
         if not p.is_file():
             continue
         try:
